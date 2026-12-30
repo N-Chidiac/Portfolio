@@ -1,6 +1,8 @@
 <script setup>
 import TheFooter from "@/components/TheFooter.vue";
 import TheHeader from "@/components/TheHeader.vue";
+import TheButton from "@/components/TheButton.vue";
+import BusinessCard from "@/components/BusinessCard.vue";
 
 const EMAIL = "nour.chidiac@hotmail.com";
 // Onderwerp en aanhef voorinvullen: makkelijker triëren en een lagere drempel
@@ -18,81 +20,40 @@ const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
     </TheHeader>
   </header>
 
-  <main class="contact-page">
-    <div class="contact-wrapper">
-      <div class="contact-container">
-        <div class="contact-left">
-          <div class="section-label">CONTACTEER MIJ VIA</div>
-
-          <a :href="mailtoHref" class="contact-card">
-            <div class="icon-wrapper email">
-              <span><img src="../assets/menu/contact-black.svg" alt="contact button" /></span>
-            </div>
-            <div class="card-content">
-              <h3>Email me</h3>
-              <p class="description">Stuur me een mailtje, ik antwoord snel!</p>
-              <p class="value">nour.chidiac@hotmail.com</p>
-            </div>
-          </a>
-
-          <a href="tel:+32472501231" class="contact-card">
-            <div class="icon-wrapper call">
-              <span><img src="../assets/menu/call.svg" alt="call button" /></span>
-            </div>
-            <div class="card-content">
-              <h3>Call me</h3>
-              <p class="description">Bel me gerust, dat praat makkelijker.</p>
-              <p class="value">0472 / 50.12.31</p>
-            </div>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/nour-chidiac-41632a387/"
-            target="_blank"
-            class="contact-card"
-          >
-            <div class="icon-wrapper linkedin">
-              <span><img src="../assets/menu/linkedin-black.svg" alt="linkedin button" /></span>
-            </div>
-            <div class="card-content">
-              <h3>Chat with me</h3>
-              <p class="description">Connect met me op LinkedIn</p>
-              <p class="value">Nour Chidiac</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="contact-right">
-          <div class="right-inner">
-            <h2>Let's team up!</h2>
-
-            <p class="intro">
-              Heb je een vraag, een interessant idee of een potentiële samenwerking? Ik sta altijd
-              open voor nieuwe connecties en projecten.
-            </p>
-
-            <div class="divider"></div>
-
-            <div class="response-time">
-              <p>Ik antwoord meestal binnen 24 uur!</p>
-            </div>
-
-            <div class="divider"></div>
-
-            <p class="cta">
-              Stuur me gerust een bericht via e-mail of LinkedIn — ik kijk ernaar uit om van je te
-              horen!
-            </p>
-
-            <div class="right-btn">
-              <a :href="mailtoHref" class="mail-btn">Email me</a>
-            </div>
-          </div>
-
-          <div class="corner-accent"></div>
-        </div>
+  <main>
+    <div class="text-container">
+      <h2 class="title">Let's team up</h2>
+      <p>
+        Heb je een vraag, een idee of zin om samen aan een project te werken? Neem gerust mijn
+        kaartje mee. Mail je me, dan antwoord ik meestal binnen 24 uur.
+      </p>
+      <div class="btns">
+        <TheButton text="All projects" color="#000000" path="/projects" />
+        <TheButton text="About me" color="#4e765d" path="/about" />
       </div>
     </div>
+    <BusinessCard class="card">
+      <div class="details">
+        <div>
+          <p class="name">NOUR CHIDIAC</p>
+          <p class="role">WEB-DEVELOPER</p>
+        </div>
+        <ul>
+          <li>
+            <a :href="mailtoHref">{{ EMAIL }}</a>
+          </li>
+          <li><a href="tel:+32472501231">0472 / 50.12.31</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/nour-chidiac-41632a387/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </div>
+    </BusinessCard>
   </main>
 
   <footer>
@@ -101,228 +62,121 @@ const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
 </template>
 
 <style scoped>
-.contact-page {
-  display: flex;
-  flex-direction: column;
-  color: var(--secondary-color);
-  max-width: 100vw;
-}
-
-.contact-wrapper {
-  position: relative;
-  padding: 100px 110px 110px;
-  overflow: hidden;
-}
-
-.contact-container {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 5rem;
-  align-items: flex-start;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.contact-left {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  flex: 1;
-}
-
-.section-label {
-  font-family: var(--subtitle-font);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0%;
-  color: var(--accent-strong);
-  text-transform: uppercase;
-  margin-bottom: 0.25rem;
-}
-
-.contact-card {
-  display: flex;
+main {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 100px;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.25rem 1.5rem;
-  background-color: var(--primary-color);
-  border: 1px solid #e0e0e0;
-  border-right: 4px solid var(--accent-color);
-  border-radius: 30px 0 30px 0;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  font-family: var(--body-font);
-  position: relative;
-}
-
-.contact-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(78, 118, 93, 0.18);
-  border-right-color: var(--secondary-color);
-}
-
-.icon-wrapper {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(78, 118, 93, 0.08);
-  border-radius: 12px;
-}
-
-.card-content h3 {
-  font-family: var(--subtitle-font);
-  font-size: 1.2rem;
-  margin-bottom: 0.25rem;
-  color: var(--secondary-color);
-}
-
-.description {
-  font-size: 0.9rem;
-  color: #777;
-  margin-bottom: 0.25rem;
-  line-height: 1.4;
-}
-
-.value {
-  font-weight: 700;
-  color: var(--accent-strong);
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-}
-
-.contact-right {
-  position: relative;
-  background-color: var(--secondary-color);
-  color: var(--white);
-  border-radius: 40px 0 40px 0;
-  max-width: 420px;
   width: 100%;
-  overflow: hidden;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 130px 110px;
 }
 
-.right-inner {
-  padding: 3rem 3.25rem;
-  position: relative;
-  z-index: 1;
-}
-
-.corner-accent {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 100px;
-  height: 100px;
-  background-color: var(--accent-color);
-  border-radius: 40px 0 0 0;
-  opacity: 0.35;
-  z-index: 0;
-}
-
-.contact-right h2 {
+.title {
   font-family: var(--subtitle-font);
-  font-size: 2.4rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.1;
-  color: var(--white);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 100%;
+  color: var(--accent-color);
+  margin-bottom: 20px;
 }
 
-.intro {
+.text-container > p {
   font-family: var(--body-font);
-  line-height: 1.7;
-  margin-bottom: 0;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  line-height: 130%;
 }
 
-.divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.15);
-  margin: 1.75rem 0;
-}
-
-.response-time {
+.btns {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Maten in cqw: de tekst schaalt mee met de breedte van het kaartje. */
+.details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 7cqw 8cqw;
+}
+
+.name {
+  color: var(--secondary-color);
+  font-family: var(--title-font);
+  font-size: 11cqw;
+  line-height: 100%;
+}
+
+.role {
+  color: var(--accent-strong);
+  font-family: var(--subtitle-font);
+  font-size: 3.6cqw;
+  letter-spacing: 0.36em;
+  line-height: 120%;
+}
+
+.details ul {
+  list-style: none;
+}
+
+.details a {
+  display: inline-block;
+  padding: 0.6cqw 0;
+  color: var(--secondary-color);
   font-family: var(--body-font);
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.cta {
-  font-family: var(--body-font);
-  font-style: italic;
-  opacity: 0.8;
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-.right-btn {
-  margin-top: 2rem;
-  width: fit-content;
-}
-
-.right-btn:hover {
-  box-shadow: var(--hover-shadow);
-}
-.mail-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 150px;
-  height: 50px;
-  background-color: #000000;
-  color: var(--white);
+  font-size: clamp(15px, 3.1cqw, 20px);
+  line-height: 140%;
   text-decoration: none;
-  font-family: var(--body-font);
-  font-size: 1rem;
-  cursor: pointer;
 }
 
-@media (max-width: 1100px) {
-  .contact-wrapper {
-    padding: 72px 48px 80px;
-  }
-
-  .contact-container {
-    gap: 3rem;
-  }
+.details a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @media (max-width: 1024px) {
-  .contact-wrapper {
-    padding: 56px 24px 64px;
+  main {
+    grid-template-columns: 1fr;
+    gap: 72px;
+    padding: 72px 48px 96px;
   }
 
-  .contact-container {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2.5rem;
+  .title {
+    font-size: 28px;
   }
 
-  .contact-right {
-    max-width: 100%;
+  .card {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
   }
 }
 
-@media (max-width: 640px) {
-  .contact-wrapper {
-    padding: 40px 20px 56px;
+@media (max-width: 768px) {
+  main {
+    gap: 48px;
+    padding: 40px 28px 64px;
   }
 
-  .right-inner {
-    padding: 2.25rem 2rem;
+  .title {
+    font-size: 24px;
   }
 
-  .contact-right h2 {
-    font-size: 1.9rem;
+  .text-container > p {
+    font-size: 15px;
+  }
+
+  .btns {
+    flex-wrap: wrap;
+  }
+
+  .btns :deep(button) {
+    flex: 1 1 130px;
+    width: auto;
   }
 }
 </style>

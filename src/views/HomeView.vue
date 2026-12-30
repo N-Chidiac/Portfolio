@@ -8,28 +8,16 @@ import TheSkill from "@/components/TheSkill.vue";
 import TheImage from "@/components/TheImage.vue";
 import { projects } from "@/assets/projects/projects";
 import { getProjectImage, sortByDateDesc } from "@/utils/projects";
+import { skillGroups } from "@/utils/skills";
 
 import profileImage from "@/assets/Homepage/about-me-homepage.webp";
-import html from "@/assets/Homepage/HTML5-s.svg";
-import css from "@/assets/Homepage/CSS3.png";
-import javascript from "@/assets/Homepage/Javascript.png";
-import vue from "@/assets/Homepage/vue.png";
-import nodejs from "@/assets/Homepage/Nodejs.png";
-import vscode from "@/assets/Homepage/Visual Studio Code.png";
-import npm from "@/assets/Homepage/npm.png";
-import figma from "@/assets/Homepage/Figma.png";
-import illustrator from "@/assets/Homepage/illustrator.png";
-import photoshop from "@/assets/Homepage/photoshop.png";
-import vite from "@/assets/Homepage/Vite.svg";
-import pinia from "@/assets/Homepage/Pinia.svg";
-import express from "@/assets/Homepage/Express.svg";
-import sqlite from "@/assets/Homepage/SQLite.svg";
-import docker from "@/assets/Homepage/Docker.svg";
-import jwt from "@/assets/Homepage/JWT.svg";
 
 // Toon de drie recentste projecten. Op tabletbreedte (769–1024px) verbergt de
 // CSS de derde kaart, zodat de rij netjes blijft zonder een resize-listener.
 const recentProjects = computed(() => sortByDateDesc(projects).slice(0, 3));
+
+const JOB_TYPE = "Student job project";
+const jobProjectCount = projects.filter((project) => project.type === JOB_TYPE).length;
 </script>
 
 <template>
@@ -54,50 +42,45 @@ const recentProjects = computed(() => sortByDateDesc(projects).slice(0, 3));
       <div class="right-content">
         <div class="content-box">
           <div class="title">
-            <h2>About me</h2>
+            <h2>From decorative painter to developer</h2>
           </div>
           <p>
-            Ik heb een creatieve achtergrond in schilder- en decoratietechnieken en deed daarna
-            ervaring op in een administratieve functie, waar ik mijn oog voor detail, structuur en
-            organisatie verder ontwikkelde. Vanuit mijn groeiende interesse in technologie heb ik
-            mij omgeschoold tot junior developer. Vandaag combineer ik creativiteit met logisch
-            denken om ideeën om te zetten in gebruiksvriendelijke en visueel sterke digitale
-            oplossingen, met een sterke focus op kwaliteit, precisie en continue groei.
+            Na mijn opleiding in schilder- en decoratietechnieken deed ik ervaring op in een
+            administratieve functie, waar ik mijn oog voor detail, structuur en organisatie verder
+            ontwikkelde. Mijn interesse in technologie bleef groeien, dus schoolde ik mij om tot
+            junior developer. Vandaag combineer ik creativiteit met logisch denken om ideeën om te
+            zetten in gebruiksvriendelijke en visueel sterke digitale oplossingen.
+          </p>
+          <p>
+            Mijn penselen heb ik nog, maar tegenwoordig bouw ik vooral met code. Tijdens mijn
+            studentenjob maakte ik al
+            <RouterLink :to="{ path: '/projects', query: { type: JOB_TYPE } }"
+              >{{ jobProjectCount }} applicaties</RouterLink
+            >
+            voor een logistiek bedrijf, vaak ter vervanging van papierwerk en handwerk in Excel.
           </p>
           <div class="buttons">
             <TheButton text="Fun Facts" color="#000000" path="/facts" />
             <TheButton text="About" color="#4e765d" path="/about" />
           </div>
         </div>
-        <div class="skill-box">
-          <div class="title">
-            <h2>My skills</h2>
-          </div>
-          <div class="row">
-            <TheSkill :image="html" alt="html logo" text="HTML" />
-            <TheSkill :image="css" alt="css logo" text="CSS" />
-            <TheSkill :image="javascript" alt="javascript logo" text="JavaScript" />
-            <TheSkill :image="vue" alt="vue logo" text="VueJs" />
-            <TheSkill :image="nodejs" alt="nodeJs logo" text="NodeJs" />
-          </div>
-          <div class="row">
-            <TheSkill :image="vscode" alt="VsCode logo" text="VSCode" />
-            <TheSkill :image="npm" alt="NPM logo" text="NPM" />
-            <TheSkill :image="figma" alt="Figma logo" text="Figma" />
-            <TheSkill :image="illustrator" alt="Illustrator logo" text="Illustrator" />
-            <TheSkill :image="photoshop" alt="PhotoShop logo" text="PhotoShop" />
-          </div>
-          <div class="row">
-            <TheSkill :image="vite" alt="Vite logo" text="Vite" />
-            <TheSkill :image="pinia" alt="Pinia logo" text="Pinia" />
-            <TheSkill :image="express" alt="Express logo" text="Express" />
-            <TheSkill :image="sqlite" alt="SQLite logo" text="SQLite" />
-            <TheSkill :image="docker" alt="Docker logo" text="Docker" />
-            <TheSkill :image="jwt" alt="JWT logo" text="JWT" />
-          </div>
-        </div>
       </div>
     </div>
+    <section class="skills">
+      <div class="title">
+        <h2>My skills</h2>
+      </div>
+      <div class="skill-groups">
+        <div v-for="group in skillGroups" :key="group.title" class="skill-group">
+          <h3>{{ group.title }}</h3>
+          <ul class="skill-list">
+            <li v-for="skill in group.skills" :key="skill.key">
+              <TheSkill :image="skill.image" alt="" :text="skill.name" />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <section class="recent-projects">
       <div class="recent-projects-content">
         <div class="title">
@@ -138,8 +121,10 @@ main {
 .about-me {
   display: flex;
   gap: 40px;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .profile-image-media {
@@ -152,25 +137,62 @@ main {
   flex-direction: column;
   gap: 32px;
   flex: 1;
-  max-width: 580px;
 }
 
-.content-box h2,
-.skill-box h2 {
-  color: var(--accent-color);
-  margin-bottom: 12px;
+.content-box h2 {
+  max-width: 720px;
+  text-wrap: balance;
+  margin-bottom: 20px;
+  line-height: 110%;
 }
 
-.skill-box {
+.content-box p {
+  max-width: 720px;
+}
+
+.content-box p + p {
+  margin-top: 24px;
+}
+
+.content-box p a {
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.skills {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.skill-group h3 {
+  margin-bottom: 10px;
+  color: var(--accent-strong);
+  font-family: var(--subtitle-font);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+}
+
+.skill-list {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 10px;
+  list-style: none;
 }
 
 .buttons {
   display: flex;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 32px;
 }
 
 .btns {
@@ -181,10 +203,6 @@ main {
   justify-content: center;
 }
 
-.row {
-  display: flex;
-  gap: 20px;
-}
 p {
   font-family: var(--body-font);
   font-weight: 400;
@@ -207,7 +225,6 @@ p {
   display: flex;
   flex-direction: column;
   gap: 50px;
-  margin-top: 120px;
 }
 
 .recent-projects-content {
@@ -242,14 +259,8 @@ p {
     width: 100%;
   }
 
-  .row {
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-  }
-
-  .recent-projects {
-    margin-top: 40px;
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .recent-projects-content {
@@ -288,8 +299,13 @@ p {
     max-width: 240px;
   }
 
+  .skill-groups {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
   .recent-projects {
-    margin-top: 20px;
     gap: 32px;
   }
 

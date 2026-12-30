@@ -1,27 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { projects } from "@/assets/projects/projects";
+import { skillsByKey } from "@/utils/skills";
 
 const VALID_TYPES = ["School project", "Personal project", "Student job project"];
 const DATE_RE = /^\d{2}-\d{2}-\d{4}$/;
 const IMAGE_RE = /^\.\/projects\/.+\.(webp|png|jpg|jpeg|svg)$/;
-const VALID_TECH = [
-  "html",
-  "css",
-  "javascript",
-  "vue",
-  "nodejs",
-  "vscode",
-  "npm",
-  "figma",
-  "illustrator",
-  "photoshop",
-  "vite",
-  "pinia",
-  "express",
-  "database",
-  "docker",
-  "jwt",
-];
+const VALID_TECH = Object.keys(skillsByKey);
 
 describe("projects data", () => {
   it("has at least one project", () => {

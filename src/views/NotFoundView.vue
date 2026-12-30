@@ -6,6 +6,9 @@ import logo from "@/assets/Header/Logo-wit-header.png";
 const route = useRoute();
 const router = useRouter();
 const attemptedPath = route.fullPath;
+// Zelfde terminal, twee ingangen: als 404-pagina of bewust geopend via /terminal.
+const isTerminalPage = route.name === "terminal";
+const returnPath = (isTerminalPage && router.previousRoute) || "/home";
 
 const pages = {
   home: "/home",
@@ -14,6 +17,7 @@ const pages = {
   "fun-facts": "/facts",
   facts: "/facts",
   contact: "/contact",
+  wpl: "/wpl",
   privacy: "/privacy",
 };
 
@@ -51,7 +55,16 @@ const COMMANDS = [
   "matrix",
 ];
 
-const banner = [
+const nameBanner = [
+  "███╗   ██╗ ██████╗ ██╗   ██╗██████╗ ",
+  "████╗  ██║██╔═══██╗██║   ██║██╔══██╗",
+  "██╔██╗ ██║██║   ██║██║   ██║██████╔╝",
+  "██║╚██╗██║██║   ██║██║   ██║██╔══██╗",
+  "██║ ╚████║╚██████╔╝╚██████╔╝██║  ██║",
+  "╚═╝  ╚═══╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝",
+];
+
+const notFoundBanner = [
   "██╗  ██╗ ██████╗ ██╗  ██╗",
   "██║  ██║██╔═══██╗██║  ██║",
   "███████║██║   ██║███████║",
@@ -61,10 +74,20 @@ const banner = [
 ];
 
 const boot = [
-  ...banner.map((text) => ({ kind: "art", text })),
+  ...(isTerminalPage ? nameBanner : notFoundBanner).map((text) => ({ kind: "art", text })),
   { kind: "out", text: "" },
-  { kind: "err", text: `zsh: geen bestand of map: ${attemptedPath}` },
-  { kind: "muted", text: "Je bent van het pad af. Typ 'help', of klik een bestemming onderaan." },
+  ...(isTerminalPage
+    ? [
+        { kind: "out", text: "Je hebt de terminal gevonden. Welkom achter de schermen." },
+        { kind: "muted", text: "Typ 'help' om te zien wat er kan, of 'exit' om terug te gaan." },
+      ]
+    : [
+        { kind: "err", text: `zsh: geen bestand of map: ${attemptedPath}` },
+        {
+          kind: "muted",
+          text: "Je bent van het pad af. Typ 'help', of klik een bestemming onderaan.",
+        },
+      ]),
 ];
 
 const lines = ref([...boot]);
@@ -129,11 +152,15 @@ function run(raw) {
         "  home | projects |",
         "  about | contact |",
         "  privacy              spring direct naar die pagina",
-        "  exit                 terug naar home",
+        isTerminalPage
+          ? "  exit                 terug naar waar je was"
+          : "  exit                 terug naar home",
         "",
         "info",
         "  whoami               wie ben ik",
-        "  pwd                  het pad dat je zocht",
+        isTerminalPage
+          ? "  pwd                  het pad waar je nu bent"
+          : "  pwd                  het pad dat je zocht",
         "  date                 datum en tijd",
         "  history              je eerdere commando's",
         "  echo <tekst>         herhaal tekst",
@@ -196,7 +223,7 @@ function run(raw) {
       break;
     case "exit":
     case "q":
-      navigate("/home");
+      navigate(returnPath);
       break;
     case "coffee":
       print([
@@ -270,6 +297,7 @@ function goLink(to, key) {
 
 onMounted(() => {
   focusInput();
+  if (isTerminalPage) return;
   console.log(
     "%c404 %cvind je weg via de terminal — of typ hier 'nour.hire()' 😉",
     "color:#4e765d;font-weight:700",
@@ -284,13 +312,15 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="screen" :class="{ party: partyMode }" @click="focusInput">
+    <h1 class="sr-only">{{ isTerminalPage ? "Terminal" : "Pagina niet gevonden" }}</h1>
     <div class="bar bar--top">
       <span class="whoami"
-        ><span class="prompt-user">guest@nourchidiac</span><span class="cwd">:~/404</span></span
+        ><span class="prompt-user">guest@nourchidiac</span
+        ><span class="cwd">:~{{ isTerminalPage ? "" : "/404" }}</span></span
       >
       <RouterLink to="/home" class="brand" @click.stop>
         <img :src="logo" alt="Nour Chidiac — naar de startpagina" />
-        <span>404 · PAGE NOT FOUND</span>
+        <span>{{ isTerminalPage ? "TERMINAL" : "404 · PAGE NOT FOUND" }}</span>
       </RouterLink>
     </div>
 

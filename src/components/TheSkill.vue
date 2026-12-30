@@ -25,28 +25,32 @@ defineProps({
 .skill {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: var(--white);
+  border-radius: 10px 0 10px 0;
 
   font-family: var(--body-font);
   font-weight: 400;
-  font-style: regular;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 100%;
-  letter-spacing: 0%;
 
   img {
-    height: 14px;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
   }
 }
 
 @media (max-width: 768px) {
   .skill {
+    padding: 7px 11px;
     font-size: 14px;
-    gap: 6px;
   }
 
   .skill img {
-    height: 12px;
+    width: 20px;
+    height: 20px;
   }
 }
 </style>

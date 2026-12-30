@@ -11,7 +11,16 @@ describe("TheFooter", () => {
     const targets = mountFooter()
       .findAllComponents(RouterLinkStub)
       .map((link) => link.props("to"));
-    for (const path of ["/home", "/projects", "/about", "/contact", "/facts", "/privacy"]) {
+    for (const path of [
+      "/home",
+      "/projects",
+      "/about",
+      "/contact",
+      "/facts",
+      "/wpl",
+      "/privacy",
+      "/terminal",
+    ]) {
       expect(targets).toContain(path);
     }
   });

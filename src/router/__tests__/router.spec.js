@@ -43,7 +43,9 @@ describe("router", () => {
       "about",
       "fun-facts",
       "contact",
+      "wpl",
       "privacy-policy",
+      "terminal",
       "not-found",
     ];
     for (const name of names) {

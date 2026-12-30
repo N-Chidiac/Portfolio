@@ -17,6 +17,7 @@ Mijn persoonlijke portfolio website, gebouwd met Vue 3 en Vite.
 | `/project/:id` | Project detail | Projectomschrijving, gebruikte technieken en links        |
 | `/facts`       | Fun Facts      | Persoonlijke weetjes in kaartformaat                      |
 | `/contact`     | Contact        | Contactkaarten (e-mail, telefoon, LinkedIn) en statusblok |
+| `/wpl`         | WPL            | WPL-case, reflecties en downloadbare opdrachten           |
 | `/privacy`     | Privacy Policy | AVG/GDPR-conform privacybeleid                            |
 
 ## Componenten
@@ -36,7 +37,10 @@ Mijn persoonlijke portfolio website, gebouwd met Vue 3 en Vite.
 
 ## Skills & tools
 
-HTML · CSS · JavaScript · Vue.js · Node.js · VSCode · NPM · Figma · Illustrator · Photoshop
+- **Frontend:** HTML · CSS · JavaScript · VueJs · Pinia · D3.js · Chart.js
+- **Backend & CMS:** NodeJs · Express · PHP · Laravel · Craft CMS · SQLite · JWT
+- **Design & motion:** Figma · Illustrator · PhotoShop · After Effects · Blender
+- **Tools:** VSCode · NPM · Vite · Docker · Ubuntu · WSL
 
 ## Project setup
 

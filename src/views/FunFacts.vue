@@ -329,4 +329,25 @@ main {
     height: 11px;
   }
 }
+
+/* Op pc-schermen altijd drie kaarten per rij: max. 360px breed op grote
+   schermen, en op kleinere schermen krimpen ze mee. */
+@media (min-width: 1025px) {
+  main {
+    padding-inline: clamp(48px, 8vw, 110px);
+  }
+
+  .facts-grid {
+    --card-gap: clamp(32px, 4vw, 60px);
+    gap: var(--card-gap);
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .fact-card {
+    width: calc((100% - 2 * var(--card-gap)) / 3);
+    height: auto;
+    aspect-ratio: 360 / 460;
+  }
+}
 </style>

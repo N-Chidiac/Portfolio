@@ -7,7 +7,7 @@ test("root redirects to /home", async ({ page }) => {
 });
 
 test("every page has exactly one h1 and a canonical link", async ({ page }) => {
-  for (const path of ["/home", "/projects", "/about", "/facts", "/contact", "/menu"]) {
+  for (const path of ["/home", "/projects", "/about", "/facts", "/contact", "/wpl", "/menu"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);
     const canonical = page.locator('link[rel="canonical"]');
@@ -42,6 +42,20 @@ test("unknown routes land on the interactive 404 terminal", async ({ page }) => 
   await input.fill("cd home");
   await input.press("Enter");
   await expect(page).toHaveURL(/\/home$/);
+});
+
+test("the terminal opens via the footer and the shortcut, and exit goes back", async ({ page }) => {
+  await page.goto("/about");
+  await page.getByRole("link", { name: /open terminal/i }).click();
+  await expect(page).toHaveURL(/\/terminal$/);
+  await expect(page.locator(".body")).toContainText("Je hebt de terminal gevonden");
+
+  await page.locator(".term-input").fill("exit");
+  await page.locator(".term-input").press("Enter");
+  await expect(page).toHaveURL(/\/about$/);
+
+  await page.keyboard.press("Control+Alt+KeyT");
+  await expect(page).toHaveURL(/\/terminal$/);
 });
 
 test("invalid project ids fall through to the 404 terminal", async ({ page }) => {

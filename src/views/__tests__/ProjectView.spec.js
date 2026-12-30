@@ -3,6 +3,7 @@ import { mount, flushPromises, RouterLinkStub } from "@vue/test-utils";
 import { createRouter, createMemoryHistory } from "vue-router";
 import ProjectView from "@/views/ProjectView.vue";
 import { projects } from "@/assets/projects/projects";
+import { skillsByKey } from "@/utils/skills";
 
 const router = createRouter({
   history: createMemoryHistory(),
@@ -45,6 +46,22 @@ describe("ProjectView", () => {
     expect(labels).toContain("HTML");
     expect(labels).toContain("Illustrator");
     expect(labels).not.toContain("Docker");
+  });
+
+  it("can show every skill with its icon", async () => {
+    const project = projects.find((p) => p.id === 1);
+    const originalTech = project.tech;
+    project.tech = Object.keys(skillsByKey);
+    try {
+      const items = (await mountProject(1)).findAll(".tech-item");
+      expect(items).toHaveLength(Object.keys(skillsByKey).length);
+      for (const item of items) {
+        expect(item.find("img").attributes("src")).toBeTruthy();
+        expect(item.find("span").text()).toBeTruthy();
+      }
+    } finally {
+      project.tech = originalTech;
+    }
   });
 
   it("shows the confidentiality note for a student job project", async () => {

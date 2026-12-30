@@ -10,12 +10,13 @@ const router = createRouter({
     { path: "/home", component: { template: "<div />" } },
     { path: "/projects", component: { template: "<div />" } },
     { path: "/contact", component: { template: "<div />" } },
+    { path: "/terminal", name: "terminal", component: NotFoundView },
     { path: "/:pathMatch(.*)*", name: "nf", component: NotFoundView },
   ],
 });
 
-async function mountView() {
-  await router.push("/geen-idee");
+async function mountView(path = "/geen-idee") {
+  await router.push(path);
   await router.isReady();
   return mount(NotFoundView, {
     global: { plugins: [router], stubs: { RouterLink: RouterLinkStub } },
@@ -77,6 +78,13 @@ describe("NotFoundView terminal", () => {
     await new Promise((r) => setTimeout(r, 550));
     await flushPromises();
     expect(router.currentRoute.value.path).toBe("/projects");
+  });
+
+  it("welcomes visitors instead of showing a 404 on /terminal", async () => {
+    const wrapper = await mountView("/terminal");
+    expect(wrapper.text()).toContain("Je hebt de terminal gevonden");
+    expect(wrapper.text()).not.toContain("404");
+    expect(wrapper.text()).not.toContain("geen bestand of map");
   });
 
   it("offers clickable quick links to real pages", async () => {

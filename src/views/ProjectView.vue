@@ -5,6 +5,7 @@ import TheHeader from "@/components/TheHeader.vue";
 import TheFooter from "@/components/TheFooter.vue";
 import { projects } from "@/assets/projects/projects";
 import { getProjectImage, sortByDateDesc } from "@/utils/projects";
+import { skillsByKey } from "@/utils/skills";
 import TheButton from "@/components/TheButton.vue";
 import TheImage from "@/components/TheImage.vue";
 
@@ -27,33 +28,8 @@ const nextProject = computed(() =>
     : null,
 );
 
-const skillImages = import.meta.glob("@/assets/Homepage/*", { eager: true });
-function getSkillImage(name) {
-  const key = `/src/assets/Homepage/${name}`;
-  return skillImages[key]?.default;
-}
-
-const skillMap = {
-  html: { label: "HTML", file: "HTML5-s.svg" },
-  css: { label: "CSS", file: "CSS3.png" },
-  javascript: { label: "JavaScript", file: "Javascript.png" },
-  vue: { label: "VueJs", file: "vue.png" },
-  nodejs: { label: "NodeJs", file: "Nodejs.png" },
-  vscode: { label: "VSCode", file: "Visual Studio Code.png" },
-  npm: { label: "NPM", file: "npm.png" },
-  figma: { label: "Figma", file: "Figma.png" },
-  illustrator: { label: "Illustrator", file: "illustrator.png" },
-  photoshop: { label: "PhotoShop", file: "photoshop.png" },
-  vite: { label: "Vite", file: "Vite.svg" },
-  pinia: { label: "Pinia", file: "Pinia.svg" },
-  express: { label: "Express", file: "Express.svg" },
-  database: { label: "SQLite / Turso", file: "SQLite.svg" },
-  docker: { label: "Docker", file: "Docker.svg" },
-  jwt: { label: "JWT", file: "JWT.svg" },
-};
-
 const usedSkills = computed(() =>
-  project.value ? project.value.tech.map((key) => skillMap[key]).filter(Boolean) : [],
+  project.value ? project.value.tech.map((key) => skillsByKey[key]).filter(Boolean) : [],
 );
 </script>
 
@@ -70,9 +46,9 @@ const usedSkills = computed(() =>
       <div class="left">
         <div class="image-card">
           <div class="tech-list">
-            <div v-for="skill in usedSkills" :key="skill.label" class="tech-item">
-              <img :src="getSkillImage(skill.file)" :alt="skill.label" />
-              <span>{{ skill.label }}</span>
+            <div v-for="skill in usedSkills" :key="skill.key" class="tech-item">
+              <img :src="skill.image" alt="" />
+              <span>{{ skill.projectLabel ?? skill.name }}</span>
             </div>
           </div>
           <TheImage
@@ -210,9 +186,11 @@ main {
 .tech-list {
   position: absolute;
   top: 40px;
+  bottom: 20px;
   left: 20px;
   display: flex;
-  flex-direction: column;
+  flex-flow: column wrap;
+  align-content: flex-start;
   gap: 20px;
   z-index: 1;
 }
@@ -401,6 +379,7 @@ li a:hover {
 
   .tech-list {
     top: 20px;
+    bottom: 14px;
     left: 14px;
     gap: 12px;
   }

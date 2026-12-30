@@ -9,7 +9,7 @@ export const facts = [
   {
     id: 2,
     title: "DEVELOPER MINDSET",
-    subtitle: "Ik bouw graag aan side projects met nieuwe framewerks en technologiën",
+    subtitle: "Ik bouw graag aan side projects met nieuwe frameworks en technologieën",
     image: "./facts/dev.webp",
   },
   {

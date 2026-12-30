@@ -9,7 +9,7 @@
       </div>
       <div class="col2">
         <RouterLink to="/facts">FUN FACTS </RouterLink>
-
+        <RouterLink to="/wpl">WPL</RouterLink>
         <RouterLink to="/privacy">PRIVACY POLICY</RouterLink>
         <div class="socials">
           <a href="https://github.com/N-Chidiac" target="_blank">
@@ -27,10 +27,20 @@
     <div class="logo">
       <img src="../assets/Header/Logo-wit-header.png" alt="" />
     </div>
+    <RouterLink to="/terminal" class="terminal-link">
+      <span class="command"
+        ><span aria-hidden="true">~ $ </span>open terminal<span
+          class="cursor"
+          aria-hidden="true"
+        ></span
+      ></span>
+      <span class="shortcut">of druk op Ctrl + Alt + T</span>
+    </RouterLink>
   </div>
 </template>
 <style scoped>
 .footer {
+  position: relative;
   background-color: var(--secondary-color);
   max-width: 100vw;
   height: 400px;
@@ -71,13 +81,69 @@
   justify-content: space-between;
 }
 
+/* Knipoog naar de terminal: oogt als een prompt die op een commando wacht. */
+.terminal-link {
+  position: absolute;
+  left: 80px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #9a9a9a;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.terminal-link:hover,
+.terminal-link:focus-visible {
+  color: var(--white);
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  background-color: var(--accent-color);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.shortcut {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.terminal-link:hover .shortcut,
+.terminal-link:focus-visible .shortcut {
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .footer {
     min-width: 100%;
     height: auto;
-    padding: 56px 40px;
+    padding: 56px 40px 88px;
     gap: 40px;
     align-items: flex-start;
+  }
+
+  .terminal-link {
+    left: 40px;
   }
 
   .links {
@@ -96,6 +162,14 @@
     justify-content: flex-start;
     padding: 40px 20px;
     gap: 32px;
+  }
+
+  .terminal-link {
+    position: static;
+  }
+
+  .shortcut {
+    display: none;
   }
 
   .links {

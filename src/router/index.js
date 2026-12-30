@@ -3,7 +3,9 @@ import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, truncate } 
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  scrollBehavior() {
+  scrollBehavior(to, from) {
+    // Enkel de filters in de URL gewijzigd: blijf op dezelfde plek staan.
+    if (to.path === from.path) return false;
     return { top: 0 };
   },
   routes: [
@@ -79,6 +81,16 @@ const router = createRouter({
       },
     },
     {
+      path: "/wpl",
+      name: "wpl",
+      component: () => import("@/views/WplView.vue"),
+      meta: {
+        title: "WPL",
+        description:
+          "Werkplekleren 1 en 2 van Nour Chidiac: de Red Bull Gaming Hub-case, reflecties en opdrachten.",
+      },
+    },
+    {
       path: "/privacy",
       name: "privacy-policy",
       component: () => import("@/views/PrivacyPolicy.vue"),
@@ -86,6 +98,13 @@ const router = createRouter({
         title: "Privacy Policy",
         description: "Privacybeleid van nourchidiac.netlify.app, conform de AVG/GDPR.",
       },
+    },
+    {
+      // De 404-terminal als easter egg: via de footer of Ctrl + Alt + T (App.vue).
+      path: "/terminal",
+      name: "terminal",
+      component: () => import("@/views/NotFoundView.vue"),
+      meta: { title: "Terminal", noindex: true },
     },
     {
       path: "/:pathMatch(.*)*",

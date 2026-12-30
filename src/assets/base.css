@@ -24,8 +24,18 @@
   --hover-shadow: 4px 4px 8px 0px var(--accent-color);
 }
 
+/* Hint van een bladerdek (naadloos herhalend). Over de textuur ligt een laag in
+   --primary-color; hoe hoger --pattern-fade, hoe subtieler het patroon. */
 body {
+  --pattern-fade: 45%;
+  --pattern-cover: color-mix(in srgb, var(--primary-color) var(--pattern-fade), transparent);
+
   background-color: var(--primary-color);
+  background-image:
+    linear-gradient(var(--pattern-cover), var(--pattern-cover)), url("./pattern-leaves.webp");
+  background-size:
+    auto,
+    1400px 1400px;
 }
 
 /* Zichtbare focus-indicator voor toetsenbordnavigatie (muisklikken tonen hem niet). */

@@ -67,6 +67,13 @@ export const PRERENDER_ROUTES = [
     priority: "0.6",
   },
   {
+    path: "/wpl",
+    title: "WPL — " + SITE_NAME,
+    description:
+      "Werkplekleren 1 en 2 van Nour Chidiac: de Red Bull Gaming Hub-case, reflecties en opdrachten.",
+    priority: "0.5",
+  },
+  {
     path: "/privacy",
     title: "Privacy Policy — " + SITE_NAME,
     description: "Privacybeleid van nourchidiac.netlify.app, conform de AVG/GDPR.",

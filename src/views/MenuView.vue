@@ -31,6 +31,7 @@ function close() {
           <RouterLink to="/about"><span class="link-text">ABOUT</span></RouterLink>
           <RouterLink to="/facts"><span class="link-text">FUN FACTS</span></RouterLink>
           <RouterLink to="/projects"><span class="link-text">PROJECTS</span></RouterLink>
+          <RouterLink to="/wpl"><span class="link-text">WPL</span></RouterLink>
           <RouterLink to="/contact"><span class="link-text">CONTACT</span></RouterLink>
         </nav>
         <div class="socials">
