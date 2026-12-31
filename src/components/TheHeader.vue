@@ -8,7 +8,12 @@
       ><RouterLink to="/menu"><img src="../assets/Header/menu.svg" alt="Menu openen" /></RouterLink>
     </div>
     <div class="hero">
-      <img src="../assets/Header/Logo-grijs-header.png" alt="" class="hero-logo" />
+      <img
+        src="../assets/Header/Logo-grijs-header.png"
+        alt=""
+        class="hero-logo"
+        data-wireframe="skip"
+      />
       <div class="title-container">
         <div class="title">
           <h1><slot name="title"></slot></h1>

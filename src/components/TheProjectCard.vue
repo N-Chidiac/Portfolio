@@ -26,7 +26,7 @@ defineProps({
 </script>
 
 <template>
-  <RouterLink :to="`/project/${id}`" class="card-link" tabindex="0">
+  <RouterLink :to="`/project/${id}`" class="card-link" tabindex="0" data-wireframe="whole">
     <div class="project-card">
       <div class="card-flip">
         <div class="card-face card-front">
@@ -35,7 +35,7 @@ defineProps({
             <h3 class="card-title">{{ title }}</h3>
             <p class="card-subtitle">{{ subtitle }}</p>
           </div>
-          <div class="flip-hint" aria-hidden="true">
+          <div class="flip-hint" data-wireframe="skip" aria-hidden="true">
             <svg
               class="hint-icon hint-hover-icon"
               viewBox="0 0 24 24"
@@ -62,7 +62,7 @@ defineProps({
             </svg>
           </div>
         </div>
-        <div class="card-face card-back">
+        <div class="card-face card-back" data-wireframe="skip">
           <TheImage :src="image" :alt="title" ratio="360/460" class="card-image" />
           <div class="card-back-content">
             <h3 class="card-title">{{ title }}</h3>

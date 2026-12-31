@@ -124,6 +124,11 @@ import paintPaletteImage from "@/assets/about-me/paint-pallete.webp";
   max-width: 1200px;
 }
 
+/* Zo staat de plaats van de foto al vast voor ze geladen is. */
+.img-container {
+  width: 360px;
+}
+
 .text-container {
   max-width: 720px;
 }
@@ -226,10 +231,6 @@ p {
 
   .hobbies-interests .img-container {
     order: 0;
-  }
-
-  .img-container {
-    width: auto;
   }
 
   .btn {

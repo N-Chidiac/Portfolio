@@ -131,3 +131,85 @@ test("the WPL 1 portfolio window switches files and zooms", async ({ page }) => 
   await page.mouse.wheel(0, 400);
   await expect.poll(scrollY).toBeGreaterThan(before);
 });
+
+test("the home intro plays on every visit and keeps running while scrolling", async ({ page }) => {
+  await page.goto("/home");
+  const sketch = page.locator(".intro-sketch");
+  await expect(sketch).toBeAttached();
+
+  await page.mouse.wheel(0, 300);
+  await page.mouse.click(5, 300);
+  await page.keyboard.press("Shift");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(sketch).toBeAttached();
+
+  // De schets scrolt mee: de header ligt nog altijd op de echte header.
+  const [real, drawn] = await page.evaluate(() =>
+    ["header > header", ".piece"].map((s) => document.querySelector(s).getBoundingClientRect().top),
+  );
+  expect(drawn).toBeCloseTo(real, 0);
+
+  await expect(sketch).toHaveCount(0);
+  await expect(page.locator(".intro-paper")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await page.goBack();
+  await expect(sketch).toBeAttached();
+  await expect(sketch).toHaveCount(0);
+});
+
+test("the home intro stays away with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/home");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator(".intro-paper")).toHaveCount(0);
+});
+
+test("every page starts as a wireframe and ends clean", async ({ page }) => {
+  test.slow();
+  const paths = ["/home", "/projects", "/project/1", "/about", "/facts", "/contact", "/wpl"];
+  for (const path of [...paths, "/privacy", "/terminal"]) {
+    await page.goto(path);
+    await expect(page.locator(".intro-sketch")).toBeAttached();
+    await expect(page.locator(".intro-sketch, .intro-paper")).toHaveCount(0);
+  }
+});
+
+test("links already work while the intro is running, and the menu opens fast", async ({ page }) => {
+  await page.goto("/home");
+  await expect(page.locator(".intro-sketch")).toBeAttached();
+  await page.getByRole("link", { name: "Menu openen" }).click();
+  await expect(page).toHaveURL(/\/menu$/);
+  await expect(page.locator(".intro-sketch, .intro-paper")).toHaveCount(0, { timeout: 1200 });
+});
+
+test("filtering projects does not replay the intro", async ({ page }) => {
+  await page.goto("/projects");
+  await expect(page.locator(".intro-sketch")).toBeAttached();
+  await expect(page.locator(".intro-sketch, .intro-paper")).toHaveCount(0);
+  await page.getByRole("button", { name: "School project" }).click();
+  await expect(page).toHaveURL(/type=/);
+  await page.waitForTimeout(300);
+  await expect(page.locator(".intro-sketch, .intro-paper")).toHaveCount(0);
+});
+
+test("home plays the slow intro only on the first visit", async ({ page }) => {
+  const speed = () =>
+    page.locator(".wireframe-intro").evaluate((el) => el.style.getPropertyValue("--speed"));
+
+  await page.goto("/about");
+  await page.getByRole("link", { name: "HOME", exact: true }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  expect(await speed()).toBe("1");
+
+  await page.getByRole("button", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  expect(await speed()).toBe("2.5");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/home$/);
+  expect(await speed()).toBe("2.5");
+
+  await page.reload();
+  await expect.poll(speed).toBe("1");
+});

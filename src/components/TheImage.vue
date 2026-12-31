@@ -28,7 +28,7 @@ const loaded = ref(false);
 </script>
 
 <template>
-  <div class="image-wrap" :style="{ aspectRatio: ratio }">
+  <div class="image-wrap" data-wireframe="image" :style="{ aspectRatio: ratio }">
     <div class="image-skeleton" v-show="!loaded" aria-hidden="true"></div>
     <img
       :src="src"

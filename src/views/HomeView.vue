@@ -127,9 +127,11 @@ main {
   margin: 0 auto;
 }
 
-.profile-image-media {
-  width: 100%;
-  max-width: 298px;
+/* Vaste breedte: zo staat de plaats van de foto al vast voor ze geladen is. */
+.profile-image {
+  flex: none;
+  width: 298px;
+  max-width: 100%;
 }
 
 .right-content {
@@ -295,8 +297,8 @@ p {
     margin-bottom: 56px;
   }
 
-  .profile-image-media {
-    max-width: 240px;
+  .profile-image {
+    width: 240px;
   }
 
   .skill-groups {

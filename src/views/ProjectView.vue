@@ -44,7 +44,7 @@ const usedSkills = computed(() =>
   <main v-if="project">
     <div class="project-detail">
       <div class="left">
-        <div class="image-card">
+        <div class="image-card" data-wireframe="whole">
           <div class="tech-list">
             <div v-for="skill in usedSkills" :key="skill.key" class="tech-item">
               <img :src="skill.image" alt="" />

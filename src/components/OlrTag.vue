@@ -20,14 +20,16 @@ const pinned = ref(false);
 const position = ref({});
 const button = useTemplateRef("button");
 const card = useTemplateRef("card");
+let openedAt = 0;
 
 async function show() {
   if (visible.value) return;
   visible.value = true;
+  openedAt = button.value.getBoundingClientRect().top;
   document.addEventListener("pointerdown", closeOutside);
   document.addEventListener("keydown", closeOnEscape);
   // Ook scrollen binnen het logboek (scroll-events bubbelen niet).
-  document.addEventListener("scroll", close, { capture: true, passive: true });
+  document.addEventListener("scroll", closeWhenMoved, { capture: true, passive: true });
   await nextTick();
   place();
 }
@@ -37,7 +39,7 @@ function close() {
   pinned.value = false;
   document.removeEventListener("pointerdown", closeOutside);
   document.removeEventListener("keydown", closeOnEscape);
-  document.removeEventListener("scroll", close, { capture: true });
+  document.removeEventListener("scroll", closeWhenMoved, { capture: true });
 }
 
 // Boven het label, of eronder als daar geen plaats is; altijd binnen het scherm.
@@ -74,6 +76,11 @@ function closeOutside(event) {
 
 function closeOnEscape(event) {
   if (event.key === "Escape") close();
+}
+
+// Een scroll-event kan nakomen van een sprong van voor het openen: dan staat het label nog stil.
+function closeWhenMoved() {
+  if (Math.abs(button.value.getBoundingClientRect().top - openedAt) > 2) close();
 }
 
 onBeforeUnmount(close);

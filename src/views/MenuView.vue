@@ -14,7 +14,7 @@ function close() {
 <template>
   <div class="wrapper">
     <h1 class="sr-only">Menu</h1>
-    <div class="logo"></div>
+    <div class="logo" data-wireframe="skip"></div>
 
     <button type="button" class="close" aria-label="Menu sluiten" @click="close">
       <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

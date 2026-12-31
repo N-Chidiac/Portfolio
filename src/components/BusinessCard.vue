@@ -56,6 +56,7 @@ onBeforeUnmount(cancelAutoFlip);
 <template>
   <div
     class="card-stack"
+    data-wireframe="whole"
     @click="onCardClick"
     @pointerenter="cancelAutoFlip"
     @pointerdown="cancelAutoFlip"
@@ -75,7 +76,7 @@ onBeforeUnmount(cancelAutoFlip);
             }"
           ></div>
         </div>
-        <div class="face back" :inert="flipped ? null : true">
+        <div class="face back" data-wireframe="skip" :inert="flipped ? null : true">
           <slot></slot>
         </div>
       </div>

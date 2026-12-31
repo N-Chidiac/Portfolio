@@ -34,6 +34,7 @@ function toggleFlip(id) {
         v-for="fact in facts"
         :key="fact.id"
         class="fact-card"
+        data-wireframe="whole"
         :class="{ flipped: flippedId === fact.id }"
         tabindex="0"
         @click="toggleFlip(fact.id)"
@@ -48,7 +49,7 @@ function toggleFlip(id) {
               class="fact-image"
             />
             <h3 class="fact-title">{{ fact.title }}</h3>
-            <div class="flip-hint" aria-hidden="true">
+            <div class="flip-hint" data-wireframe="skip" aria-hidden="true">
               <svg
                 class="hint-icon hint-hover-icon"
                 viewBox="0 0 24 24"
@@ -75,7 +76,7 @@ function toggleFlip(id) {
               </svg>
             </div>
           </div>
-          <div class="fact-face fact-back">
+          <div class="fact-face fact-back" data-wireframe="skip">
             <TheImage
               :src="getImage(fact.image)"
               :alt="fact.title"

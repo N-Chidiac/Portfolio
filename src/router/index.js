@@ -27,6 +27,7 @@ const router = createRouter({
       meta: {
         title: "Nour Chidiac — Web Developer",
         description: DEFAULT_DESCRIPTION,
+        introSpeed: 1,
       },
     },
     {
