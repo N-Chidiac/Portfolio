@@ -6,6 +6,7 @@ const router = createRouter({
   scrollBehavior(to, from) {
     // Enkel de filters in de URL gewijzigd: blijf op dezelfde plek staan.
     if (to.path === from.path) return false;
+    if (to.hash) return { el: to.hash, top: 150 };
     return { top: 0 };
   },
   routes: [

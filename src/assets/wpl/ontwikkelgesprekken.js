@@ -1,8 +1,9 @@
 // Overzicht van de ontwikkelingsgesprekken tijdens de stage (WPL 3). Een gesprek
-// dat niet doorging, heeft enkel een "note".
+// dat niet doorging, heeft enkel een "note". "datum" koppelt aan het stagelogboek.
 export const ontwikkelgesprekken = [
   {
     title: "Ontwikkelingsgesprek 1: 20 november 2026",
+    datum: "2026-11-20",
     topics: [
       "Het verloop van de stage in vier stappen: Craft leren via CraftQuest, de frontend verkennen, de boilerplate van Craft 5 naar Craft 6 (beta) overzetten en een eigen Craft 6-plugin bouwen",
       "Zelf aangeven wanneer ik Craft voldoende onder de knie heb",
@@ -12,6 +13,7 @@ export const ontwikkelgesprekken = [
   },
   {
     title: "Ontwikkelingsgesprek 2: 27 november 2026",
+    datum: "2026-11-27",
     topics: [
       "Voortgang: nog vroeg in de stage, vooral eigen projecten om de technologie te leren kennen",
       "De boilerplate from scratch opbouwen in Craft 6, in plaats van een migratie in hetzelfde project",
@@ -24,6 +26,7 @@ export const ontwikkelgesprekken = [
   },
   {
     title: "Ontwikkelingsgesprek 3: 4 december 2026",
+    datum: "2026-12-04",
     topics: [
       "Begrijp ik het grotere plaatje? Waarom bestaat de boilerplate en waarom zet ik ze from scratch om?",
       "De boilerplate als scaffolding: ze bespaart tijd en daardoor kosten voor de klant",
@@ -36,6 +39,7 @@ export const ontwikkelgesprekken = [
   },
   {
     title: "Ontwikkelingsgesprek 4: 18 december 2026",
+    datum: "2026-12-18",
     topics: [
       "Feedback op mijn werkwijze",
       "Actiepunt: als een (hoofd)ticket af is, laat ik het weten aan Robin of Tristan en syncen we even samen, zodat zij beter weten hoe ik werk en hoever ik sta",

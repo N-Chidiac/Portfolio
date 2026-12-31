@@ -68,3 +68,66 @@ test("images carry alt text and decorative ones are explicitly empty", async ({ 
   const missing = await page.locator("img:not([alt])").count();
   expect(missing).toBe(0);
 });
+
+test("the WPL folder keeps the same height for every chapter", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/wpl");
+  await expect(page.locator(".next")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const expected = await height();
+
+  const next = page.locator(".next");
+  while (await next.count()) {
+    const before = page.url();
+    await next.click();
+    await expect(page).not.toHaveURL(before);
+    expect(await height(), page.url()).toBe(expected);
+  }
+  await expect(page).toHaveURL(/#x-factor-wpl1$/);
+});
+
+for (const width of [375, 1440]) {
+  test(`the WPL logbook, OLR cards and talks work at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/wpl#ontwikkelingsgesprekken");
+    const talks = page.locator("#ontwikkelingsgesprekken");
+    await talks.getByRole("tab", { name: /4 december/ }).click();
+    await talks.getByRole("link", { name: /stagelogboek/ }).click();
+
+    const logbook = page.locator("#stagelogboek");
+    await expect(logbook.locator(".day-title")).toHaveText("vrijdag 4 december");
+    await logbook.getByRole("button", { name: "OLR7" }).click();
+    await expect(page.getByRole("tooltip")).toContainText("werkt projectmatig");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+
+    await logbook.getByRole("button", { name: /Bekijk dit gesprek/ }).click();
+    await expect(talks.getByRole("tab", { selected: true })).toContainText("4 december");
+  });
+}
+
+test("the WPL 1 portfolio window switches files and zooms", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/wpl#portfolio-wpl1");
+  const chapter = page.locator("#portfolio-wpl1");
+  await chapter.getByRole("button", { name: "calculator.md" }).click();
+  await expect(chapter.locator(".tab")).toHaveText("calculator.md");
+
+  await chapter.getByRole("button", { name: /vergroten/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  // De pagina onder de screenshot blijft staan, en scrolt weer na het sluiten.
+  const scrollY = () => page.evaluate(() => window.scrollY);
+  const before = await scrollY();
+  await page.mouse.move(180, 450);
+  await page.mouse.wheel(0, 400);
+  await page.keyboard.press("PageDown");
+  await page.waitForTimeout(400);
+  expect(await scrollY()).toBe(before);
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(scrollY).toBeGreaterThan(before);
+});

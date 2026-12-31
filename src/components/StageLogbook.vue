@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed } from "vue";
+import OlrTag from "@/components/OlrTag.vue";
 
 // Verwacht dagen op volgorde: [{ datum: "JJJJ-MM-DD", activiteiten: [...] }].
 const props = defineProps({
@@ -7,11 +8,28 @@ const props = defineProps({
     type: Array,
     required: true,
   },
+  // Datums van de ontwikkelingsgesprekken; die dagen krijgen een markering.
+  talkDates: {
+    type: Array,
+    default: () => [],
+  },
 });
+
+const emit = defineEmits(["open-talk"]);
+
+// De gekozen dag (JJJJ-MM-DD); zonder keuze de eerste.
+const date = defineModel("date", { type: String, default: null });
 
 const WEEKDAYS = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"];
 
-const selectedIndex = ref(0);
+const selectedIndex = computed({
+  get: () =>
+    Math.max(
+      0,
+      props.days.findIndex((day) => day.datum === date.value),
+    ),
+  set: (index) => (date.value = props.days[index].datum),
+});
 const selectedDay = computed(() => props.days[selectedIndex.value]);
 
 // Lokale datum in plaats van new Date("JJJJ-MM-DD"): dat laatste is UTC en kan
@@ -28,6 +46,10 @@ function format(date, options) {
 function formatDay(isoDate) {
   return format(toDate(isoDate), { weekday: "long", day: "numeric", month: "long" });
 }
+
+const hasTalk = (isoDate) => props.talkDates.includes(isoDate);
+const isTalk = (isoDate, activity) =>
+  hasTalk(isoDate) && activity.omschrijving.startsWith("Ontwikkelingsgesprek");
 
 // De getoonde maand volgt altijd de gekozen dag.
 const monthKey = computed(() => selectedDay.value.datum.slice(0, 7));
@@ -104,7 +126,11 @@ const weeks = computed(() => {
                 v-if="cell && cell.index !== -1"
                 type="button"
                 class="day"
-                :aria-label="formatDay(cell.isoDate)"
+                :class="{ 'has-talk': hasTalk(cell.isoDate) }"
+                :aria-label="
+                  formatDay(cell.isoDate) +
+                  (hasTalk(cell.isoDate) ? ', met ontwikkelingsgesprek' : '')
+                "
                 :aria-pressed="cell.index === selectedIndex"
                 @click="selectedIndex = cell.index"
               >
@@ -115,6 +141,7 @@ const weeks = computed(() => {
           </tr>
         </tbody>
       </table>
+      <p v-if="talkDates.length" class="legend">Ontwikkelingsgesprek</p>
     </div>
 
     <div class="day-log">
@@ -139,19 +166,30 @@ const weeks = computed(() => {
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg>
         </button>
       </div>
-      <!-- Alle dagen liggen onzichtbaar op elkaar: zo is het blok altijd even hoog
-           als de langste dag en verspringt de pagina niet. -->
+      <!-- Alle dagen liggen op elkaar in een blok met een vaste hoogte: zo verspringt
+           de pagina niet. Een lange dag scrolt binnen het blok. -->
       <div class="day-stack">
         <ol
           v-for="(day, index) in days"
           :key="day.datum"
           class="activities"
+          :tabindex="index === selectedIndex ? 0 : null"
+          :aria-label="formatDay(day.datum)"
           :class="{ current: index === selectedIndex }"
         >
           <li v-for="activity in day.activiteiten" :key="activity.start" class="activity">
             <span class="time">{{ activity.start }} – {{ activity.einde }}</span>
             <span class="description">{{ activity.omschrijving }}</span>
-            <span v-if="activity.olr" class="olr">{{ activity.olr }}</span>
+            <OlrTag v-if="activity.olr" :code="activity.olr" />
+            <button
+              v-else-if="isTalk(day.datum, activity)"
+              type="button"
+              class="to-talk"
+              aria-label="Bekijk dit gesprek in het overzicht"
+              @click="emit('open-talk', day.datum)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </button>
           </li>
         </ol>
       </div>
@@ -162,15 +200,13 @@ const weeks = computed(() => {
 <style scoped>
 .logbook {
   display: flex;
-  align-items: flex-start;
-  gap: 60px;
-  margin-top: 40px;
+  gap: 48px;
   font-family: var(--body-font);
 }
 
 .calendar {
   flex-shrink: 0;
-  width: 480px;
+  width: 364px;
 }
 
 .calendar-head,
@@ -245,14 +281,14 @@ th {
 }
 
 .cell {
-  height: 52px;
+  height: 54px;
 }
 
 .day {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 52px;
+  height: 54px;
   color: #595959;
   font: inherit;
   font-size: 16px;
@@ -261,8 +297,8 @@ th {
 button.day {
   color: var(--accent-strong);
   font-weight: 700;
-  background-color: var(--white);
-  border: 2px solid var(--white);
+  background-color: #d5e1d8;
+  border: 2px solid #d5e1d8;
   border-radius: 10px 0 10px 0;
   cursor: pointer;
   transition: border-color 0.2s ease;
@@ -279,32 +315,44 @@ button.day[aria-pressed="true"] {
 }
 
 .day-log {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
 }
 
 .day-stack {
-  display: grid;
+  position: relative;
+  flex: 1;
+  min-height: 460px;
 }
 
 .activities {
-  grid-area: 1 / 1;
-  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  padding-right: 14px;
+  overflow-y: auto;
   list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) transparent;
+  /* Schaduw onderaan zolang er nog meer te lezen is. */
+  background:
+    linear-gradient(transparent, var(--white) 70%) bottom / 100% 60px no-repeat local,
+    linear-gradient(transparent, #c3d3c8) bottom / 100% 22px no-repeat scroll;
 }
 
-.activities.current {
-  visibility: visible;
+.activities:not(.current) {
+  visibility: hidden;
 }
 
 .activity {
   display: grid;
-  grid-template-columns: 104px 1fr 52px;
-  gap: 16px;
-  padding: 14px 0;
+  grid-template-columns: 94px 1fr 48px;
+  gap: 12px;
+  padding: 12px 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  font-size: 16px;
-  line-height: 125%;
+  font-size: 15px;
+  line-height: 140%;
 }
 
 .time {
@@ -316,14 +364,65 @@ button.day[aria-pressed="true"] {
   overflow-wrap: break-word;
 }
 
-.olr {
-  color: var(--accent-strong);
-  font-weight: 700;
-  font-size: 14px;
-  text-align: right;
+/* Klodder verf op de dagen met een ontwikkelingsgesprek. */
+.has-talk {
+  position: relative;
 }
 
-@media (max-width: 1024px) {
+.has-talk::after,
+.legend::before {
+  content: "";
+  width: 11px;
+  height: 10px;
+  background-color: var(--secondary-color);
+  border-radius: 58% 42% 50% 50% / 48% 60% 40% 52%;
+}
+
+.has-talk::after {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.has-talk[aria-pressed="true"]::after {
+  background-color: var(--white);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #595959;
+  font-size: 14px;
+}
+
+.to-talk {
+  align-self: start;
+  justify-self: end;
+  margin: -6px 0;
+  padding: 4px 0 4px 10px;
+  color: var(--accent-strong);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.to-talk svg {
+  display: block;
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.to-talk:hover {
+  color: var(--secondary-color);
+}
+
+@container (max-width: 700px) {
   .logbook {
     flex-direction: column;
     gap: 32px;
@@ -335,7 +434,14 @@ button.day[aria-pressed="true"] {
   }
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
+  .has-talk::after {
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+  }
+
   /* Plaats voor een datum die over twee regels loopt. */
   .calendar-head,
   .day-head {
