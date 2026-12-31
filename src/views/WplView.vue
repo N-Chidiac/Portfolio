@@ -1,17 +1,291 @@
 <script setup>
+import StageLogbook from "@/components/StageLogbook.vue";
 import TheButton from "@/components/TheButton.vue";
 import TheFooter from "@/components/TheFooter.vue";
 import TheHeader from "@/components/TheHeader.vue";
+import { ontwikkelgesprekken } from "@/assets/wpl/ontwikkelgesprekken";
+import { stagelogboek } from "@/assets/wpl/stagelogboek";
 </script>
 
 <template>
   <header>
     <TheHeader>
       <template #title>WPL</template>
-      <template #subtitle>WPL1 & WPL2 AND WPL2 CASE</template>
+      <template #subtitle>WPL1, WPL2 & WPL3</template>
     </TheHeader>
   </header>
   <main>
+    <section class="section-wrapper">
+      <div class="title">
+        <h2>WPL 3</h2>
+      </div>
+      <div class="reflection-text">
+        <h2>Eindreflectie</h2>
+        <h3>AIM-reflectie op voorbije periode</h3>
+        <p>
+          Sinds 18 november 2026 loop ik van woensdag tot vrijdag stage bij Alpine Digital in
+          Hasselt, in het team dat websites bouwt met Craft CMS. De eerste weken leerde ik Craft
+          kennen via CraftQuest en eigen oefenprojecten. Daarna kreeg ik mijn hoofdopdracht: de
+          boilerplate waarmee het bedrijf nieuwe websites opstart, opnieuw opbouwen in Craft 6. Die
+          versie zit nog in bèta en draait op Laravel in plaats van Yii.
+        </p>
+        <p>
+          Wat ik vooral fijn vond, is dat ik iets nieuws kon leren en dat ik voor de verandering
+          opnieuw in een echte werkomgeving zat. Ik kreeg veel vrijheid: ik maakte zelf mijn tickets
+          aan in Linear en mocht kiezen hoe groot of klein ik ze maakte. Tegelijk hoorde ik echt bij
+          het team, met elke dag een standup en geregeld een dev guild, waarin we bespreken hoe de
+          interne werking beter kan. Ook de klantpagina die ik mocht samenstellen was een leuke
+          afwisseling. Ik vulde de sections met teksten, foto’s en iconen en koos per blok een
+          kleurcombinatie uit het vaste palet.
+        </p>
+        <p>
+          Het moeilijkste vond ik dat ik zoveel nieuwe technologieën tegelijk moest leren, want elk
+          onderdeel was op zich al pittig. Craft, Twig, DDEV, GitLab, Linear en de overstap van Yii
+          naar Laravel kwamen in een paar weken samen. De bèta maakte het niet eenvoudiger. Veel
+          plugins bestaan nog niet voor Craft 6, en de update naar bèta 4 gaf foutmeldingen,
+          waardoor ik ze moest terugdraaien. Bij een fout was het dus niet altijd duidelijk of die
+          aan mijn code lag of aan Craft zelf.
+        </p>
+        <p>
+          Mijn belangrijkste inzicht kwam uit een ontwikkelingsgesprek waarin ik moest nadenken over
+          waarom de boilerplate bestaat. Ze bespaart tijd bij elk nieuw project, waardoor de klant
+          minder betaalt. Sindsdien zie ik ze niet meer als een puur technische opdracht. Ik leerde
+          ook dat wachten soms een betere keuze is dan een omweg bouwen: voor veel ontbrekende
+          plugins besloten we geen alternatief te zoeken. Wat nog niet werkt, krijgt een duidelijke
+          TODO in de code. Die manier van werken neem ik mee naar het vervolg van mijn stage: eerst
+          weten waarom ik iets bouw, en goed bijhouden wat nog open staat.
+        </p>
+        <p>
+          Ik ben het meest trots dat ik de boilerplate from scratch heb kunnen opbouwen in een
+          technologie die zelf nog niet af is, met relatief weinig hulp. Ik zette onder andere de
+          projectstructuur, de templates, de meertaligheid en een account flow zonder de
+          Commerce-plugin op. Ik maakte ook een setup-command dat nieuwe projecten klaarzet. Nog
+          niet alles werkt, omdat we op bepaalde plugins wachten, maar er staat een basis waar ik of
+          de collega’s meteen op verder kunnen bouwen wanneer er updates beschikbaar zijn.
+        </p>
+        <h3>Wat neem ik mee naar volgende WPL</h3>
+        <div class="kwadrant-row">
+          <table class="kernkwadrant">
+            <caption>
+              Kernkwadrant 1: zelfstandigheid
+            </caption>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Kernkwaliteit: zelfstandigheid</strong>
+                  <p>Ik pak een opdracht zelf vast en zoek eerst zelf naar een oplossing.</p>
+                </td>
+                <td>
+                  <strong>Valkuil: te veel op mezelf werken</strong>
+                  <p>Anderen weten niet altijd hoever ik sta of welke keuzes ik maak.</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Allergie: afhankelijkheid</strong>
+                  <p>Bij elke stap wachten tot iemand anders zegt wat er moet gebeuren.</p>
+                </td>
+                <td>
+                  <strong>Uitdaging: afstemmen</strong>
+                  <p>Op vaste momenten laten zien wat ik doe en op tijd feedback vragen.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="kwadrant-text">
+            <p>
+              Zelfstandigheid is de kwaliteit die ik tijdens deze stage het meest heb gebruikt. Ik
+              leerde Craft via een online cursus en gaf zelf aan wanneer ik klaar was voor de
+              volgende stap. Daarna bouwde ik de boilerplate grotendeels alleen op, met mijn eigen
+              tickets en planning in Linear. Ik zou die zelfstandigheid nog meer kunnen inzetten om
+              zelf taken voor te stellen, in plaats van alleen de taken uit te voeren die ik krijg.
+            </p>
+            <p>
+              De keerzijde is dat mijn begeleiders niet altijd goed zicht hadden op mijn werk. Dat
+              kwam ook terug in mijn laatste ontwikkelingsgesprek voor de vakantie. Als ik goed
+              bezig ben, ga ik gewoon door naar het volgende ticket en sta ik er niet bij stil dat
+              iemand anders wil weten wat er klaar is.
+            </p>
+            <p>
+              Mijn uitdaging is dus om sneller af te stemmen. We spraken concreet af dat ik Robin of
+              Tristan verwittig als een ticket of hoofdticket klaar is, en dat we dan kort samen
+              syncen. Dat dit werkt, merkte ik dezelfde dag nog: Robin bekeek mijn setup-command,
+              gaf feedback en ik kon die meteen verwerken. Inhoudelijk wil ik verder groeien in
+              Laravel en een eigen plugin voor Craft 6 bouwen.
+            </p>
+          </div>
+        </div>
+
+        <div class="kwadrant-row">
+          <table class="kernkwadrant">
+            <caption>
+              Kernkwadrant 2: leergierigheid
+            </caption>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Kernkwaliteit: leergierigheid</strong>
+                  <p>Ik leer graag nieuwe dingen en wil begrijpen waarom iets werkt.</p>
+                </td>
+                <td>
+                  <strong>Valkuil: te veel tegelijk willen</strong>
+                  <p>Ik neem zoveel nieuws op dat het overweldigend wordt.</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Allergie: onverschilligheid</strong>
+                  <p>Blijven doen wat je al kent, zonder interesse in iets nieuws.</p>
+                </td>
+                <td>
+                  <strong>Uitdaging: focus</strong>
+                  <p>Kiezen wat nu belangrijk is en de rest bewust voor later houden.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="kwadrant-text">
+            <p>
+              Iets nieuws kunnen leren was voor mij het fijnste aan deze stage. Mijn leergierigheid
+              hielp mij om in enkele weken van een eerste kennismaking met Craft naar een eigen
+              boilerplate in Craft 6 te gaan. Ik zette niet alleen bestanden over, maar zocht ook
+              uit waarom iets in Laravel anders werkt dan in Yii. Die verschillen bundelde ik in een
+              differences.md. Mijn creatieve kant, uit mijn opleiding schilderen en decoratie en uit
+              de ontwerpvakken, kan ik op stage nog meer inzetten.
+            </p>
+            <p>
+              Mijn valkuil is dat alles tegelijk op mij afkomt. Dat voelde ik deze periode
+              duidelijk, omdat bijna elk onderdeel van de opdracht nieuw was. Daarnaast liepen ook
+              de andere vakken door, met onder meer Laravel en D3. Dan is het moeilijk om te bepalen
+              wat ik eerst grondig moet kennen en wat nog even kan wachten.
+            </p>
+            <p>
+              Mijn uitdaging is om meer te focussen. Mijn werkplekcoaches kunnen mij helpen door aan
+              te geven wat ik echt moet beheersen en wat ik gewoon mag opzoeken. Volgende periode
+              wil ik ook meer ervaring opdoen met design en datavisualisatie.
+            </p>
+          </div>
+        </div>
+
+        <h3>Reflectie over X-factor</h3>
+        <h4>(Em)passie</h4>
+        <p>
+          Mijn passie zit in het bouwen en in het bijleren. Op stage wilde ik niet alleen dat de
+          boilerplate werkte, maar ook begrijpen waarom ze zo is opgebouwd. Empathie kwam terug in
+          toegankelijkheid. Ik loste een bug op waardoor mensen met een schermlezer de verkeerde
+          taal hoorden, en zorgde dat de toegankelijkheidsteksten in elke taal klopten. Bij UX
+          Design 2 vertrokken we voor de case Ay Ho Silver, een AR-app bij een piratenbordspel, ook
+          vanuit de gebruiker: we stelden onderzoeksvragen op en werkten met een prototype, een
+          testplan en gebruikerstests.
+        </p>
+
+        <h4>Ondernemend en innovatief</h4>
+        <p>
+          Ik werkte met een versie van Craft die nog in bèta zit, dus voor veel problemen bestond
+          nog geen kant-en-klare oplossing. Zo bouwde ik een account flow zonder de Commerce-plugin,
+          omdat die nog niet beschikbaar is voor Craft 6. Ik maakte ook een setup-command dat nieuwe
+          projecten klaarzet, zodat het team bij de start van een project tijd wint.
+        </p>
+        <h4>(Internationaal) samen(net)werken</h4>
+        <p>
+          Bij Alpine Digital werkte ik elke stagedag samen met het team via de daily standup, en
+          dacht ik in de dev guild mee over betere interne processen. Ik hield mijn tickets in
+          Linear bij, zodat iemand anders mijn werk zou kunnen overnemen indien nodig. Op school
+          werkte ik voor UX Design 2 samen in groep, en in groep aan het projectplan voor de case
+          SAMapp. Internationaal samenwerken deed ik dit semester niet rechtstreeks. Ik werkte wel
+          aan een meertalige boilerplate, met een Franse en een Engelse site naast de standaardtaal.
+        </p>
+        <h4>Multi- en disciplinariteit</h4>
+        <p>
+          Binnen mijn eigen vakgebied, webontwikkeling, werkte ik aan zowel de frontend als de
+          backend van de boilerplate. Ik zette bijvoorbeeld de templates en de zoekfunctie over en
+          herschreef controllers van Yii naar Laravel. Daarnaast kwam ik in contact met andere
+          disciplines. Met een van mijn begeleiders overliep ik de designprocessen en bestaande
+          designs, en wisselden we ideeën uit. Voor een klantpagina werkte ik dan weer met content:
+          ik vulde de sections met teksten, foto’s en iconen en zorgde voor variatie binnen het
+          vaste kleurenpalet. Zo zag ik hoe design, development en content samenkomen in één
+          website. Ook mijn vakken sluiten daarbij aan. Bij Web Expert 1 bouw ik een
+          receptenplatform in Laravel, waar ook Craft 6 op draait. Bij Motion Design werk ik met
+          Blender en After Effects, en bij Data Visualisation met D3.
+        </p>
+        <h4>Duurzaam</h4>
+        <p>
+          Duurzaam werken betekent voor mij dat iets ook later nog bruikbaar is. De nieuwe
+          boilerplate is bedoeld om bij veel projecten opnieuw gebruikt te worden, in plaats van
+          telkens van nul te beginnen. Daarom besteedde ik ook tijd aan documentatie, zoals het
+          bestand met de verschillen tussen Craft 5 en Craft 6. Voor de vakantie rondde ik alles
+          netjes af, zodat ik in januari geen half afgewerkte code moet oppakken.
+        </p>
+
+        <h2>Stagelogboek</h2>
+        <StageLogbook :days="stagelogboek" />
+
+        <h2>Overzicht ontwikkelingsgesprekken</h2>
+        <article v-for="gesprek in ontwikkelgesprekken" :key="gesprek.title" class="gesprek">
+          <h3>{{ gesprek.title }}</h3>
+          <p v-if="gesprek.note">{{ gesprek.note }}</p>
+          <div v-else class="gesprek-columns">
+            <div class="topics">
+              <h4>Besproken topics</h4>
+              <ul>
+                <li v-for="topic in gesprek.topics" :key="topic">{{ topic }}</li>
+              </ul>
+            </div>
+            <div class="growth">
+              <h4>Persoonlijke groei</h4>
+              <p>{{ gesprek.growth }}</p>
+            </div>
+          </div>
+        </article>
+
+        <h2>Beoordelingsdocumenten driehoeksgesprekken</h2>
+        <div class="documents">
+          <TheButton
+            text="Planningsgesprek"
+            color="#000"
+            path="/downloads/Beoordeling-Planningsgesprek.pdf"
+            download="Beoordeling-Planningsgesprek.pdf"
+          />
+          <TheButton
+            text="Functioneringsgesprek"
+            color="#4e765d"
+            path="/downloads/Beoordeling-Functioneringsgesprek.pdf"
+            download="Beoordeling-Functioneringsgesprek.pdf"
+          />
+          <!-- Zet de pdf in public/downloads/ en haal "disabled" en "(volgt nog)" weg. -->
+          <TheButton
+            text="Evaluatiegesprek (volgt nog)"
+            color="#000"
+            path="/downloads/Beoordeling-Evaluatiegesprek.pdf"
+            download="Beoordeling-Evaluatiegesprek.pdf"
+            disabled
+          />
+        </div>
+
+        <h2>Intervisieopdrachten</h2>
+        <div class="documents">
+          <TheButton
+            text="Probleemsituaties"
+            color="#000"
+            path="/downloads/Opdracht_probleemsituaties_Chidiac_Nour.pdf"
+            download="Opdracht_probleemsituaties_Chidiac_Nour.pdf"
+          />
+          <TheButton
+            text="Pitch"
+            color="#4e765d"
+            path="/downloads/Pitch-Chidiac_Nour.pdf"
+            download="Pitch-Chidiac_Nour.pdf"
+          />
+          <TheButton
+            text="Kernkwaliteiten & POP"
+            color="#000"
+            path="/downloads/Reflectieopdracht_kernkwaliteiten_POP_Chidiac_Nour.pdf"
+            download="Reflectieopdracht_kernkwaliteiten_POP_Chidiac_Nour.pdf"
+          />
+        </div>
+      </div>
+    </section>
+
     <div class="section-wrapper">
       <div class="title">
         <h2>WPL 2 Case</h2>
@@ -297,6 +571,10 @@ main {
   margin-top: 40px;
 }
 
+.section-wrapper + .section-wrapper {
+  margin-top: 90px;
+}
+
 .case,
 .learnings,
 .reflection {
@@ -333,6 +611,15 @@ main {
   margin-top: 32px;
 }
 
+.reflection-text h4 {
+  color: var(--accent-color);
+  font-family: var(--subtitle-font);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+  margin-top: 28px;
+}
+
 .case p,
 .learnings p,
 .reflection p,
@@ -359,6 +646,125 @@ main {
   justify-content: center;
 }
 
+.kwadrant-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.kwadrant-text {
+  flex: 1;
+  /* Hoogte van de tabeltitel: zo start de tekst gelijk met de tegels. */
+  padding-top: 34px;
+}
+
+.kwadrant-text p:first-child {
+  margin-top: 0;
+}
+
+.kernkwadrant {
+  flex-shrink: 0;
+  width: 500px;
+  table-layout: fixed;
+  border-spacing: 10px;
+  /* Laat de tegels gelijklopen met de rand van de tekst. */
+  margin: 0 -10px -10px;
+  font-family: var(--body-font);
+  font-size: 15px;
+  line-height: 130%;
+}
+
+.kernkwadrant caption {
+  padding: 0 10px 4px;
+  color: var(--accent-color);
+  font-family: var(--subtitle-font);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+  text-align: left;
+}
+
+.kernkwadrant td {
+  padding: 20px;
+  vertical-align: top;
+  background-color: var(--white);
+  border-radius: var(--border-radius-small);
+}
+
+.kernkwadrant strong {
+  color: var(--accent-strong);
+}
+
+.kernkwadrant p {
+  margin-top: 8px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* De kernkwaliteit is het vertrekpunt van het kwadrant. */
+.kernkwadrant tr:first-child td:first-child {
+  background-color: var(--accent-color);
+  color: var(--white);
+}
+
+.kernkwadrant tr:first-child td:first-child strong {
+  color: inherit;
+}
+
+.gesprek {
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.gesprek:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.gesprek-columns {
+  display: flex;
+  gap: 60px;
+  margin-top: 20px;
+}
+
+.topics {
+  flex-shrink: 0;
+  width: 480px;
+}
+
+.growth {
+  flex: 1;
+}
+
+.gesprek h4 {
+  margin-top: 0;
+  color: var(--accent-strong);
+  font-family: var(--body-font);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 100%;
+}
+
+.gesprek-columns p,
+.gesprek ul {
+  margin-top: 12px;
+}
+
+.gesprek ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 18px;
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 100%;
+}
+
+.gesprek li::marker {
+  color: var(--accent-color);
+}
+
 .case-imgs {
   display: flex;
   flex-direction: column;
@@ -375,6 +781,17 @@ main {
   width: calc(50% - 5px);
   height: auto;
 }
+.documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.documents button {
+  width: 210px;
+}
+
 .btns {
   display: flex;
   gap: 15px;
@@ -392,6 +809,28 @@ main {
   .learnings,
   .reflection {
     gap: 60px;
+  }
+
+  .kwadrant-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .kwadrant-text {
+    padding-top: 0;
+  }
+
+  .gesprek-columns {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .topics {
+    width: 100%;
+  }
+
+  .kernkwadrant {
+    width: calc(100% + 20px);
   }
 
   .row {
@@ -439,9 +878,15 @@ main {
     margin-top: 40px;
   }
 
-  .btns {
+  .btns,
+  .documents {
     flex-direction: column;
     align-items: center;
+  }
+
+  .documents button {
+    width: 300px;
+    max-width: 100%;
   }
 
   .row img {
@@ -459,6 +904,26 @@ main {
 }
 
 @media (max-width: 480px) {
+  .kernkwadrant tbody,
+  .kernkwadrant tr,
+  .kernkwadrant td {
+    display: block;
+  }
+
+  .kernkwadrant caption,
+  .reflection-text h4 {
+    font-size: 18px;
+  }
+
+  .gesprek h4,
+  .gesprek ul {
+    font-size: 15px;
+  }
+
+  .kernkwadrant td {
+    margin: 10px 0;
+  }
+
   main {
     margin: 24px auto;
     padding: 0 20px;

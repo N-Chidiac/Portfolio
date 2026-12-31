@@ -87,7 +87,7 @@ const router = createRouter({
       meta: {
         title: "WPL",
         description:
-          "Werkplekleren 1 en 2 van Nour Chidiac: de Red Bull Gaming Hub-case, reflecties en opdrachten.",
+          "Werkplekleren 1, 2 en 3 van Nour Chidiac: stage, Red Bull Gaming Hub-case en reflecties.",
       },
     },
     {
